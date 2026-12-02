@@ -172,8 +172,10 @@
     }
 
     .tags a {
-      height: rem(30px);
+      min-height: rem(30px);
+      max-width: 100%;
       line-height: rem(26px);
+      overflow-wrap: anywhere;
       color: $accentLight;
       padding: 0 rem(10px);
       border: 2px solid $accentLight;
@@ -190,8 +192,10 @@
     }
 
     .tags .intended {
-      height: rem(30px);
+      min-height: rem(30px);
+      max-width: 100%;
       line-height: rem(26px);
+      overflow-wrap: anywhere;
       color: $accentLight;
       padding: 0 rem(10px);
       border: 2px solid $themeColor;

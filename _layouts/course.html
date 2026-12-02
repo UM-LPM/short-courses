@@ -144,7 +144,7 @@
                         <div class="inside-icon-description">
                             <i class="fas fa-paperclip"></i>
                             <div class="description-data">
-                                <p class="desc"><strong><span data-sl>Kontakt</span><span data-en>Contact</span></strong></p>
+                                <p class="desc"><strong><span data-sl>Kontakt (vsebinska vprašanja)</span><span data-en>Contact (content-related questions)</span></strong></p>
                                 <p>{{ page.contact }}</p>
                             </div>
                         </div>
@@ -152,13 +152,14 @@
 
                     {% if isCMS %}
 
-                    {% if page.metadata.owner %}
+                    {%- comment -%} NOSILEC = CMS lecturers (not metadata.owner); short name without post-nominal title {%- endcomment -%}
+                    {% if page.lecturers and page.lecturers.size > 0 %}
                     <div class="icon-description-container">
                         <div class="inside-icon-description">
                             <i class="fas fa-paperclip"></i>
                             <div class="description-data">
                                 <p class="desc"><strong><span data-sl>Nosilec</span><span data-en>Coordinator</span></strong></p>
-                                <p><span data-sl>{{ page.metadata.owner.fullTitle }}</span><span data-en>{{ page.metadata.owner.fullTitleEn | default: page.metadata.owner.fullTitle }}</span></p>
+                                <p>{% for l in page.lecturers %}{% if l.fullNameWithTitlePrefix %}{{ l.fullNameWithTitlePrefix }}{% else %}{{ l.name }} {{ l.surname }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
                             </div>
                         </div>
                     </div>
@@ -189,12 +190,6 @@
                                 <p>{{ item.text }}</p>
                                 {% endif %}
                                 {% endfor %}
-                                {% if page.catalogType == "CMS_KIM" and page.faculty.address and page.faculty.address != "" %}
-                                <p class="faculty-postal-address">
-                                    <span data-sl>Dokazila, ki jih ni mogoče predložiti v elektronsko podpisani obliki, pošljite po pošti na naslov fakultete: {{ page.faculty.title }}, {{ page.faculty.address }}. Na ovojnici navedite pripis: »Dokazilo o izpolnjevanju pogojev za vpis v krajše izobraževanje in usposabljanje za pridobitev mikrodokazila.«</span>
-                                    <span data-en>Supporting documents that cannot be submitted in an electronically signed form must be sent by post to the address of the faculty: {{ page.faculty.titleEn | default: page.faculty.title }}, {{ page.faculty.address }}. Please mark the envelope with the following: “Supporting document confirming fulfilment of the admission requirements for short-term education and training to obtain a micro-credential.”</span>
-                                </p>
-                                {% endif %}
                             </div>
                         </div>
                     </div>
@@ -246,7 +241,7 @@
                             <i class="fas fa-paperclip"></i>
                             <div class="description-data">
                                 <p class="desc"><strong><span data-sl>Obremenitev, potrebna za dosego učnih izidov (v ECTS)</span><span data-en>Workload required to achieve learning outcomes (in ECTS)</span></strong></p>
-                                <p>{{ page.ects | times: 25 }} - {{ page.ects | times: 30 }} <span data-sl>ur dela</span><span data-en>hours of work</span></p>
+                                <p>{{ page.ects }} ECTS</p>
                             </div>
                         </div>
                     </div>
