@@ -27,7 +27,7 @@ module Jekyll
 
     def text_documents(site)
       catalog = site.data["catalog"]
-      documents = catalog.is_a?(Hash) ? Array(catalog["documents"]) : []
+      documents = catalog.is_a?(Hash) ? Array(catalog["documents"]).dup : []
       Array(site.data["courses"]).each do |course|
         documents.concat(Array(course["documents"])) if course.is_a?(Hash)
       end
