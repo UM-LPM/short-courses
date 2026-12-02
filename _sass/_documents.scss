@@ -61,7 +61,7 @@ p.documents__description {
 }
 
 .course-content.fullwidth:has(.help-page) {
-  padding-top: rem(32px);
+  padding-top: rem(42px);
 }
 
 .course-content .help-page {
@@ -207,7 +207,7 @@ p.documents__description {
 }
 
 .course-content.fullwidth:has(.legal-page) {
-  padding-top: rem(32px);
+  padding-top: rem(42px);
 }
 
 .course-content .legal-page {
@@ -285,4 +285,32 @@ p.documents__description {
     color: $themeColor;
     text-decoration: underline;
   }
+}
+
+.course:has(.contact-page) {
+  top: 0;
+}
+
+.course-content.fullwidth:has(.contact-page) {
+  padding-top: rem(42px);
+}
+
+.course-content .contact-page > h2:first-child {
+  padding-top: 0;
+
+  @include media(">=sm") {
+    padding-top: 0;
+  }
+}
+
+.course:has(.about-page) {
+  top: 0;
+}
+
+.course-content.fullwidth:has(.about-page) {
+  padding-top: rem(42px);
+}
+
+.course-content .about-page span[style*="Sweetly Broken"] {
+  margin-top: 0 !important;
 }

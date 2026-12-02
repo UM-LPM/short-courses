@@ -21,7 +21,7 @@ body {
   transition: top 0.5s, left 0.3s ease, background-color 0.5s, box-shadow 0.5s;
   
   @include media(">=sm") {
-    padding: rem(15px) rem(0px);
+    padding: rem(15px) rem(20px) rem(15px) 0;
   }
 
   > a {
@@ -94,24 +94,6 @@ body {
     }
   }
 
-  .dosearch {
-    float: right;
-    width: rem(30px);
-    height: rem(30px);
-    cursor: pointer;
-    margin: 0;
-    @include media(">=sm") {
-      margin: 0 rem(20px) 0 0;
-    }
-  }
-
-  .icon-search {
-    width: rem(20px);
-    height: rem(20px);
-    fill: $accentDark;
-    margin: rem(5px);
-  }
-
   .get-theme {
     display: none;
     font-size: rem(13px);
@@ -130,6 +112,51 @@ body {
   }
 }
 
+.bar-header .themeToggle--bar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(38px);
+  height: rem(38px);
+  margin-left: rem(12px);
+  padding: 0;
+  font-size: rem(17px);
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: rem(4px);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: #fff;
+    outline: 0;
+  }
+}
+
+.themeToggle__icon {
+  display: block;
+  width: rem(20px);
+  height: rem(20px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.header .themeToggle {
+  cursor: pointer;
+}
+
+html:not(.theme-dark) .themeToggle__sun,
+html.theme-dark .themeToggle__moon {
+  display: none;
+}
+
 body.main-page {
   background-color: $accentDark;
 
@@ -144,9 +171,13 @@ body.light:not(.main-page) {
     box-shadow: 0px 0px 1px 1px rgba(0, 0, 0, 0.1);
     background-color: rgba(255, 255, 255, 0.95);
 
-    .icon-search,
     .icon-menu {
       fill: $themeColor;
+    }
+
+    .themeToggle--bar {
+      color: $themeColor;
+      border-color: rgba($themeColor, 0.5);
     }
 
     .logo a,

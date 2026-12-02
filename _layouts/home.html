@@ -22,14 +22,23 @@ layout: main
             <div class="pixels"></div>
             <div class="gradient"></div>
             <div class="content">
-                <h1 class="title"><span class="highlight"><span data-sl>{{ site.data.catalog.titleSl }}</span><span data-en>{{ site.data.catalog.titleEn | default: site.data.catalog.titleSl }}</span></span></h1>
+                <div class="hero-card">
                 <p class="description"><span data-sl>{{ site.data.catalog.descriptionSl }}</span><span data-en>{{ site.data.catalog.descriptionEn | default: site.data.catalog.descriptionSl }}</span></p>
+                {% include course-filters.html %}
+                </div>
             </div>
         </section>
+    {% else %}
+        {% include course-filters.html %}
     {% endif %}
-    <!-- courses -->
-    <section id="grid" class="row flex-grid">
-    </section>
+    <div id="catalog">
+        <section id="grid" class="row flex-grid">
+        </section>
+
+        <p class="course-filters__empty" id="course-empty" hidden>
+            <span data-sl>Ni izobraževanj, ki bi ustrezala iskanju.</span><span data-en>No courses match your search.</span>
+        </p>
+    </div>
     <!-- Pagination -->
     {% if site.paginate %}
         {% include pagination-home.html %}

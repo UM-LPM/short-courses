@@ -1,0 +1,23 @@
+<section class="course-filters" role="search" aria-label="Iskanje po katalogu / Search the catalogue">
+    <div class="course-filters__bar">
+        <label class="course-filters__field course-filters__field--search">
+            <span class="visually-hidden"><span data-sl>Iskanje</span><span data-en>Search</span></span>
+            <svg class="icon-search" aria-hidden="true"><use xlink:href="#icon-search"></use></svg>
+            <input type="search" id="course-search" autocomplete="off"
+                placeholder="Išči po imenu, izvajalcu, ključnih besedah ali fakulteti"
+                data-placeholder-sl="Išči po imenu, izvajalcu, ključnih besedah ali fakulteti"
+                data-placeholder-en="Search by title, lecturer, keywords or faculty"
+                aria-label="Iskanje / Search">
+        </label>
+        <label class="course-filters__field course-filters__field--faculty">
+            <span class="visually-hidden"><span data-sl>Fakulteta</span><span data-en>Faculty</span></span>
+            <select id="course-faculty" aria-label="Fakulteta / Faculty">
+                <option value="">Vse fakultete</option>
+            </select>
+        </label>
+        <button type="button" id="course-filters-reset" class="course-filters__reset" hidden>
+            <span data-sl>Počisti</span><span data-en>Clear</span>
+        </button>
+    </div>
+    <p class="course-filters__count" id="course-count" aria-live="polite"></p>
+</section>

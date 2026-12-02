@@ -8,9 +8,6 @@ menu:
   - title: Domov
     title_en: Home
     url: /
-  - title: Več
-    title_en: More
-    url: /vec
   - title: Pogoji, politika zasebnosti in dostopnost
     title_en: Terms, privacy policy and accessibility
     url: /pomoc-uporabnikom

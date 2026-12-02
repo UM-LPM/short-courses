@@ -1,0 +1,308 @@
+
+$dBg: #11171b;
+$dSurface: #1a2329;
+$dSurface2: #232e35;
+$dBorder: #33414a;
+$dText: #e3e8eb;
+$dMuted: #a5b1b9;
+$dHeading: #f3f6f7;
+$dLink: #7cc8e8;
+
+html.theme-dark {
+  color-scheme: dark;
+  background-color: $dBg;
+
+  body,
+  body.main-page {
+    background-color: $dBg;
+    color: $dText;
+  }
+
+  body.light:not(.main-page) .bar-header {
+    background-color: rgba($dSurface, 0.97);
+    box-shadow: 0 1px 0 $dBorder;
+
+    .icon-menu {
+      fill: $dText;
+    }
+
+    .logo a,
+    .version,
+    .themeToggle--bar {
+      color: $dText;
+    }
+
+    .themeToggle--bar {
+      border-color: $dBorder;
+    }
+  }
+
+  .header,
+  .header__inner,
+  .header .dropdown__content,
+  .mainNav__subMenu > div,
+  .cNav > ul > li > ul,
+  .mobileNav,
+  .mobileNav__subMenu {
+    background: $dSurface;
+    color: $dText;
+  }
+
+  .header .logo img {
+    filter: brightness(0) invert(1);
+  }
+
+  .mainNav > ul > li > a,
+  .mainNav > ul > li > button,
+  .mainNav__subMenu a,
+  .header .dropdown__content a,
+  .mobileNav a,
+  .mobileNav button {
+    color: $dText;
+  }
+
+  .mainNav__subMenu h3,
+  .mainNav__subMenu strong,
+  .mobileNav strong {
+    color: $dHeading;
+  }
+
+  .mainNav > ul > li + li:before,
+  .mainNav > ul > li:before {
+    border-color: $dBorder;
+    background-color: $dBorder;
+  }
+
+  .button.button--outlined {
+    background: transparent;
+    border-color: $dLink;
+    color: $dLink;
+  }
+
+  .course-content,
+  .see-also {
+    color: $dText;
+
+    h1, h2, h3, h4, h5, h6,
+    strong, b {
+      color: $dHeading;
+    }
+
+    p, li, dd, dt, td, th, label, small, figcaption,
+    .desc, .description-data, .course-description {
+      color: $dText;
+    }
+
+    a:not(.button):not(.tag):not(.course-button) {
+      color: $dLink;
+    }
+
+    hr,
+    h2 {
+      border-color: $dBorder;
+    }
+
+    .course-author {
+      color: $dMuted !important;
+    }
+
+    i.fas,
+    i.fa {
+      color: $dLink;
+    }
+  }
+
+  .see-also {
+    h2 {
+      border-bottom-color: $dBorder;
+    }
+  }
+
+  .box-item {
+    background-color: $dSurface;
+
+    .category span {
+      color: $dHeading;
+    }
+
+    .course-author {
+      color: $dLink;
+    }
+
+    .course-dates {
+      color: #d9cf5b;
+    }
+
+    .box-body p {
+      color: $dMuted;
+    }
+
+    .box-body .tags a {
+      color: $dText;
+      border-color: $dMuted;
+
+      &:hover {
+        color: $dBg;
+        background: $dText;
+        border-color: $dText;
+      }
+    }
+
+    &:hover {
+      background-color: $themeColor;
+
+      .category span,
+      .course-dates,
+      .course-author,
+      .box-body p {
+        color: #fff;
+      }
+
+      .box-body .tags a {
+        color: #fff;
+        border-color: #fff;
+      }
+    }
+  }
+
+  .course-filters__bar {
+    background-color: $dSurface2;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+
+    &:focus-within {
+      box-shadow: 0 0 0 2px $dLink;
+    }
+  }
+
+  .course-filters__field {
+    input,
+    select {
+      color: $dText;
+    }
+
+    input::placeholder {
+      color: $dMuted;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a5b1b9' stroke-width='2'/%3E%3C/svg%3E");
+    }
+
+    select option {
+      color: $dText;
+      background-color: $dSurface2;
+    }
+
+    &--search .icon-search {
+      fill: $dLink;
+      color: $dLink;
+    }
+
+    &--faculty {
+      border-color: $dBorder;
+    }
+  }
+
+  .course-filters__reset {
+    color: $dLink;
+    border-color: $dBorder;
+
+    &:hover,
+    &:focus-visible {
+      background-color: $dSurface;
+    }
+  }
+
+  .course-filters__count {
+    color: $dMuted;
+  }
+
+  .course-filters__empty {
+    color: $dText;
+    background-color: $dSurface;
+  }
+
+  aside.sidebar {
+    background-color: $dSurface;
+    color: $dText;
+
+    h2 {
+      color: $dLink;
+      border-bottom-color: $dBorder;
+    }
+
+    nav .menu .list-menu a {
+      color: $dText;
+
+      &:hover {
+        color: #fff;
+        background: $themeColor;
+      }
+    }
+  }
+
+  .course-content .help-page {
+    .help-page__lead,
+    .help-page__group-title {
+      color: $dMuted;
+    }
+
+    .help-card {
+      background: $dSurface;
+      border-color: $dBorder;
+      color: $dText;
+
+      &:hover {
+        border-color: $dLink;
+        box-shadow: 0 rem(6px) rem(18px) rgba(0, 0, 0, 0.4);
+
+        .help-card__title,
+        .help-card__open {
+          color: $dLink;
+        }
+      }
+
+      &:focus-visible {
+        outline-color: $dLink;
+      }
+    }
+
+    .help-card__icon {
+      background: rgba($dLink, 0.12);
+      color: $dLink;
+    }
+
+    .help-card__title {
+      color: $dHeading;
+    }
+
+    .help-card__description {
+      color: $dMuted;
+    }
+
+    .help-card__open {
+      color: $dMuted;
+    }
+  }
+
+  ul.documents .documents__link {
+    color: $dLink;
+
+    &:hover {
+      color: $themeOrange;
+    }
+  }
+
+  p.documents__description {
+    color: $dMuted;
+  }
+
+  .course-content .legal-page a {
+    color: $dLink;
+  }
+
+  .pagination a,
+  .pagination span {
+    color: $dLink;
+  }
+}

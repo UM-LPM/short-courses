@@ -11,12 +11,11 @@
             {% endif %}
         </a>
     </h1>
-    <a id="search" class="dosearch" role="button" aria-label="Išči / Search">
-        <svg class="icon-search"><use xlink:href="#icon-search"></use></svg>
-    </a>
+    {% if site.data.catalog.faculty.acronym == "FERI" %}
+        {% include theme-toggle-button.html class="themeToggle--bar" %}
+    {% endif %}
 </div>
 
 <div id="mask" class="overlay"></div>
 
 {% include menu.html %}
-{% include search.html %}

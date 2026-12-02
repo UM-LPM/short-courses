@@ -58,10 +58,13 @@
                 const gridElement = document.getElementById('grid');
                 gridElement.innerHTML = '';
 
-                finalCourses.forEach(course => {
-                    const courseElement = createCourseElement(course);
-                    gridElement.appendChild(courseElement);
+                const entries = finalCourses.map(course => {
+                    const element = createCourseElement(course);
+                    gridElement.appendChild(element);
+                    return { course, element, haystack: buildHaystack(course) };
                 });
+
+                setupFilters(entries);
             })
             .catch(error => console.error('Error loading course data:', error));
     }
@@ -175,6 +178,136 @@
   `;
 
         return article;
+    }
+
+    function normalize(text) {
+        return String(text || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[̀-ͯ]/g, "")
+            .replace(/đ/g, "d");
+    }
+
+    function buildHaystack(course) {
+        const faculty = course.faculty || {};
+        return normalize([
+            course.title, course.titleEn, course.acronym,
+            course.lecturersStrSl, course.lecturersStrEn,
+            course.keywords, course.keywordsEn,
+            faculty.acronym, faculty.title, faculty.titleEn
+        ].join(" | "));
+    }
+
+    function currentLang() {
+        return document.documentElement.classList.contains("lang-en") ? "en" : "sl";
+    }
+
+    function setupFilters(entries) {
+        const input = document.getElementById("course-search");
+        const select = document.getElementById("course-faculty");
+        const reset = document.getElementById("course-filters-reset");
+        const count = document.getElementById("course-count");
+        const empty = document.getElementById("course-empty");
+        if (!input || !select) return;
+
+        const faculties = new Map();
+        entries.forEach(({ course }) => {
+            const f = course.faculty;
+            if (f && f.acronym && !faculties.has(f.acronym)) faculties.set(f.acronym, f);
+        });
+        const facultyList = [...faculties.values()].sort((a, b) => a.acronym.localeCompare(b.acronym));
+
+        function renderFacultyOptions() {
+            const en = currentLang() === "en";
+            const selected = select.value;
+            select.innerHTML = "";
+            select.appendChild(new Option(en ? "All faculties" : "Vse fakultete", ""));
+            facultyList.forEach(f => {
+                const name = (en && f.titleEn) || f.title || "";
+                select.appendChild(new Option(name ? `${f.acronym} – ${name}` : f.acronym, f.acronym));
+            });
+            select.value = faculties.has(selected) ? selected : "";
+            showSelectedAcronym();
+        }
+
+        function fullLabel(option) {
+            const f = faculties.get(option.value);
+            if (!f) return option.text;
+            const name = (currentLang() === "en" && f.titleEn) || f.title || "";
+            return name ? `${f.acronym} – ${name}` : f.acronym;
+        }
+
+        function showFullLabels() {
+            [...select.options].forEach(o => { if (o.value) o.text = fullLabel(o); });
+        }
+
+        function showSelectedAcronym() {
+            showFullLabels();
+            const option = select.options[select.selectedIndex];
+            if (option && option.value) option.text = option.value;
+        }
+
+        select.addEventListener("mousedown", showFullLabels);
+        select.addEventListener("touchstart", showFullLabels, { passive: true });
+        select.addEventListener("focus", showFullLabels);
+        select.addEventListener("change", showSelectedAcronym);
+        select.addEventListener("blur", showSelectedAcronym);
+
+        const params = new URLSearchParams(window.location.search);
+        renderFacultyOptions();
+        input.value = params.get("q") || "";
+        if (faculties.has(params.get("faculty"))) select.value = params.get("faculty");
+        showSelectedAcronym();
+
+        function updateUrl(query, faculty) {
+            const url = new URL(window.location.href);
+            query ? url.searchParams.set("q", query) : url.searchParams.delete("q");
+            faculty ? url.searchParams.set("faculty", faculty) : url.searchParams.delete("faculty");
+            history.replaceState(null, "", url);
+        }
+
+        function apply() {
+            const raw = input.value.trim();
+            const terms = normalize(raw).split(/\s+/).filter(Boolean);
+            const faculty = select.value;
+            let visible = 0;
+
+            entries.forEach(({ course, element, haystack }) => {
+                const facultyOk = !faculty || (course.faculty && course.faculty.acronym === faculty);
+                const textOk = terms.every(term => haystack.includes(term));
+                const show = facultyOk && textOk;
+                element.classList.toggle("is-filtered-out", !show);
+                if (show) visible++;
+            });
+
+            const active = Boolean(raw || faculty);
+            const en = currentLang() === "en";
+            if (reset) reset.hidden = !active;
+            if (empty) empty.hidden = visible > 0;
+            if (count) {
+                count.textContent = active
+                    ? (en ? `${visible} of ${entries.length} courses` : `${visible} od ${entries.length} izobraževanj`)
+                    : "";
+            }
+            updateUrl(raw, faculty);
+        }
+
+        input.addEventListener("input", apply);
+        select.addEventListener("change", apply);
+        if (reset) {
+            reset.addEventListener("click", () => {
+                input.value = "";
+                select.value = "";
+                showSelectedAcronym();
+                apply();
+                input.focus();
+            });
+        }
+
+        new MutationObserver(() => { renderFacultyOptions(); apply(); })
+            .observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+        apply();
     }
 
     function shortenDescription(description) {
