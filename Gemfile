@@ -11,3 +11,5 @@ gem 'webrick'
 gem "jekyll-datapage-generator"
 
 gem "base64", "~> 0.3.0"
+gem "bigdecimal"
+gem "logger"
