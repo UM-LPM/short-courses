@@ -8,13 +8,13 @@ description: Več
 permalink: /vec/
 ---
 
-<div data-sl="" markdown="1">
+<div class="about-page" data-sl="" markdown="1">
 
 {{ site.data.catalog.info }}
 
 </div>
 
-<div data-en="" markdown="1">
+<div class="about-page" data-en="" markdown="1">
 
 {{ site.data.catalog.infoEn | default: site.data.catalog.info }}
 

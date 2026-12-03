@@ -88,14 +88,19 @@ them in `site.timezone`. Usage: {% include execution.html execution=execution co
         {% if page.catalogType != "PSMA" and execution.pricelist %}
         {% assign price = execution.pricelist %}
         {% assign currency = price.currency | default: "EUR" %}
-        {% if price.priceInclTax == 0 %}
+        {%- comment -%} KIU MD is VAT-exempt: only the price without VAT is shown, with no VAT label {%- endcomment -%}
+        {% if price.priceExclTax == 0 %}
         <div><dt><span data-sl>Cena</span><span data-en>Price</span></dt><dd><span data-sl>Brezplačno</span><span data-en>Free of charge</span></dd></div>
-        {% elsif price.priceInclTax %}
+        {% elsif price.priceExclTax %}
         <div><dt><span data-sl>Cena</span><span data-en>Price</span></dt><dd>
-            <span data-sl>{{ price.priceInclTax | replace: ".", "," }} {{ currency }} z DDV{% if price.priceExclTax %} <small>({{ price.priceExclTax | replace: ".", "," }} {{ currency }} brez DDV)</small>{% endif %}</span><span data-en>{{ price.priceInclTax }} {{ currency }} incl. VAT{% if price.priceExclTax %} <small>({{ price.priceExclTax }} {{ currency }} excl. VAT)</small>{% endif %}</span>
+            <span data-sl>{{ price.priceExclTax | replace: ".", "," }} {{ currency }}</span><span data-en>{{ price.priceExclTax }} {{ currency }}</span>
         </dd></div>
         {% endif %}
         {% endif %}
+
+        <!-- {% if execution.metadata.priceNote and execution.metadata.priceNote != "" %}
+        <div><dt><span data-sl>Opomba k plačilu</span><span data-en>Payment note</span></dt><dd>{{ execution.metadata.priceNote | escape | newline_to_br }}</dd></div>
+        {% endif %} -->
 
         {% if deadline and deadline != "" %}
         <div><dt><span data-sl>Prijave do</span><span data-en>Register by</span></dt><dd>{{ deadline }}</dd></div>

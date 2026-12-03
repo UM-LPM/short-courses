@@ -10,9 +10,15 @@ permalink: /kontakt/
 
 {% assign contactFaculty = site.data.catalog.faculty %}
 
+<div class="contact-page" markdown="1">
+
 ## <span data-sl>Kontakt</span><span data-en>Contact</span>
 
-{% if contactFaculty.title %}
+{% if contactFaculty.acronym == "UM" %}
+**<span data-sl>Center za vseživljenjsko učenje Univerze v Mariboru</span><span data-en>Lifelong Learning Centre at the University of Maribor</span>**<br>
+02 23 55 291<br>
+[cvu@um.si](mailto:cvu@um.si)
+{% elsif contactFaculty.title %}
 **<span data-sl>{{ contactFaculty.title }}</span><span data-en>{{ contactFaculty.titleEn | default: contactFaculty.title }}</span>**{% if contactFaculty.address %}<br>
 {{ contactFaculty.address }}{% endif %}{% if contactFaculty.phone %}<br>
 {{ contactFaculty.phone }}{% endif %}{% if contactFaculty.email %}<br>
@@ -23,3 +29,5 @@ permalink: /kontakt/
 ### <span data-sl>Tehnična pomoč pri prijavi</span><span data-en>Technical help with registration</span>
 
 {% include protected-email.html encoded="aXMubXVAZWpuYWpsdmFycHUuZ29sYXRhaw==" %}
+
+</div>
