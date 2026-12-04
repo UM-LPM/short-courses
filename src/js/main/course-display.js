@@ -36,10 +36,12 @@
                         course.unparsedExecutionStartDate = current.start;
                         course.executionStartDate = formatLocalDate(current.start);
                         course.executionEndDate = formatLocalDate(current.end || current.start);
+                        course.executionDateLines = formatExecutionLines(current);
                         coursesWithDate.push(course);
                     } else {
                         course.executionStartDate = null;
                         course.executionEndDate = null;
+                        course.executionDateLines = [];
                         coursesWithoutDate.push(course);
                     }
                 });
@@ -106,6 +108,33 @@
             ", " + pad(d.getHours()) + ":" + pad(d.getMinutes());
     }
 
+    function formatExecutionLines(execution) {
+        const rows = (execution.schedule || [])
+            .filter(row => row && row.date)
+            .slice()
+            .sort((a, b) => (a.date + (a.timeFrom || "")).localeCompare(b.date + (b.timeFrom || "")));
+
+        if (rows.length) {
+            return rows.map(row => {
+                const [y, m, d] = String(row.date).slice(0, 10).split("-").map(Number);
+                let line = d + ". " + m + ". " + y;
+                if (row.timeFrom) line += ", " + row.timeFrom + (row.timeTo ? "–" + row.timeTo : "");
+                return line;
+            });
+        }
+
+        if (!execution.start) return [];
+        const start = new Date(execution.start);
+        const end = execution.end ? new Date(execution.end) : null;
+        const pad = n => String(n).padStart(2, "0");
+        const day = d => d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear();
+        const time = d => pad(d.getHours()) + ":" + pad(d.getMinutes());
+
+        if (!end) return [day(start) + ", " + time(start)];
+        if (day(start) === day(end)) return [day(start) + ", " + time(start) + "–" + time(end)];
+        return [day(start) + ", " + time(start) + " – " + day(end) + ", " + time(end)];
+    }
+
     function createCourseElement(course) {
         const article = document.createElement("article");
         article.style.opacity = 1;
@@ -131,8 +160,10 @@
         const bilingual = (sl, en) =>
             sl === en ? sl : `<span data-sl>${sl}</span><span data-en>${en}</span>`;
 
-        const datesString =
-            startDate && endDate ? `${startDate} - ${endDate}` : "";
+        const dateLines = course.executionDateLines || [];
+        const datesString = dateLines.length
+            ? dateLines.join("<br>")
+            : (startDate && endDate ? `${startDate} – ${endDate}` : "");
 
         const imageUrl = course.image
             ? `${course.image}/512/${course.acronym}.png`

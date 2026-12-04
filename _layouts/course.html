@@ -73,7 +73,7 @@
                 {% endif %}
 
                 <p class="course-description">
-                    <span data-sl>{{ page.descriptionSl | newline_to_br | replace: "  ", "&nbsp;&nbsp;&nbsp;&nbsp;" }}</span><span data-en>{{ page.descriptionEn | default: page.descriptionSl | newline_to_br | replace: "  ", "&nbsp;&nbsp;&nbsp;&nbsp;" }}</span>
+                    <span data-sl>{{ page.descriptionSl | strip | newline_to_br | replace: "  ", "&nbsp;&nbsp;&nbsp;&nbsp;" }}</span><span data-en>{{ page.descriptionEn | default: page.descriptionSl | strip | newline_to_br | replace: "  ", "&nbsp;&nbsp;&nbsp;&nbsp;" }}</span>
                 </p>
 
                 {{ content }}
@@ -171,7 +171,7 @@
                             <i class="fas fa-paperclip"></i>
                             <div class="description-data">
                                 <p class="desc"><strong><span data-sl>Ciljna skupina</span><span data-en>Target group</span></strong></p>
-                                <p><span data-sl>{{ page.targetGroupDefinition.targetGroupDefinitionSl | newline_to_br }}</span><span data-en>{{ page.targetGroupDefinition.targetGroupDefinitionEn | default: page.targetGroupDefinition.targetGroupDefinitionSl | newline_to_br }}</span></p>
+                                <p><span data-sl>{{ page.targetGroupDefinition.targetGroupDefinitionSl | strip | newline_to_br }}</span><span data-en>{{ page.targetGroupDefinition.targetGroupDefinitionEn | default: page.targetGroupDefinition.targetGroupDefinitionSl | strip | newline_to_br }}</span></p>
                             </div>
                         </div>
                     </div>
