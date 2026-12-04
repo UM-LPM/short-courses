@@ -522,6 +522,10 @@
       margin-top: rem(12px);
     }
 
+    .execution-deadline-passed[hidden] {
+      display: none;
+    }
+
     .execution-register {
       display: inline-flex;
       align-items: center;
