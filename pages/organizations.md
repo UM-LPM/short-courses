@@ -8,11 +8,6 @@ description: Za delovne organizacije
 permalink: /za-delovne-organizacije/
 ---
 
-{%- comment -%}
-»Za delovne organizacije«: the obrazec itself is on the catalog frontend (`/predlog`), which sends the
-predlog to the upravljavci kataloga; this page only introduces it. Shown in the menu of the UM
-CMS_KIM catalog only (`only_um_microcredentials` in _config.yml).
-{%- endcomment -%}
 {% assign domain = site.data.catalog.catalogDomain %}
 {% unless domain contains "://" %}
 {% assign domain = "https://" | append: domain %}
@@ -31,7 +26,7 @@ CMS_KIM catalog only (`only_um_microcredentials` in _config.yml).
     </p>
 
     <p class="organizations-page__action">
-        <a class="organizations-page__button" data-pass-lang href="{{ domain }}/predlog"><span data-sl>Oddajte predlog za nove vsebine krajših izobraževanj in usposabljanj za pridobitev mikrodokazila*</span><span data-en>Submit a proposal for new short-term education and training to obtain a micro-credential*</span></a>
+        <a class="organizations-page__button" data-pass-lang href="{{ domain }}/training-proposal"><span data-sl><span class="organizations-page__button-lead">Oddajte predlog</span> za nove vsebine krajših izobraževanj in usposabljanj za pridobitev mikrodokazila*</span><span data-en><span class="organizations-page__button-lead">Submit a proposal</span> for new short-term education and training to obtain a micro-credential*</span></a>
     </p>
 
     <p class="organizations-page__note">

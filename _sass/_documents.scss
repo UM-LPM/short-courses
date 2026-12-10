@@ -336,7 +336,6 @@ p.documents__description {
   color: #fff;
   font-weight: 700;
   text-decoration: none;
-  text-transform: uppercase;
   border-radius: 4px;
 
   &:hover,
@@ -344,6 +343,10 @@ p.documents__description {
     background: #003b4f;
     color: #fff;
   }
+}
+
+.organizations-page__button-lead {
+  text-transform: uppercase;
 }
 
 .organizations-page__note {
