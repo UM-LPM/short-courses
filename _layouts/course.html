@@ -1,3 +1,32 @@
+{% assign domain = site.data.catalog.catalogDomain %}
+{% unless domain contains "://" %}
+{% assign domain = "https://" | append: domain %}
+{% endunless %}
+
+{%- comment -%} Zaprti tip: every izvedba is for a vnaprej dogovorjena skupina, none is published (the feed already leaves them out); a mixed course simply lists its open ones {%- endcomment -%}
+{% assign closedCourse = false %}
+{% if page.metadata.closedExecutions == true %}{% assign closedCourse = true %}{% endif %}
+
+{% assign buildEpoch = site.time | date: "%s" | plus: 0 %}
+{% assign visibleExecutions = "" | split: "," %}
+{% for execution in page.executions %}
+{% assign executionEndEpoch = 0 %}
+{% if execution.endDate %}{% assign executionEndEpoch = execution.endDate | date: "%s" | plus: 0 %}{% endif %}
+{% if executionEndEpoch == 0 or executionEndEpoch > buildEpoch %}{% assign visibleExecutions = visibleExecutions | push: execution %}{% endif %}
+{% endfor %}
+
+{% assign openExecutions = "" | split: "," %}
+{% assign openDeadlineEpoch = 0 %}
+{% for execution in visibleExecutions %}
+{% assign executionStatus = execution.status | default: execution.executed | default: "" | downcase %}
+{% if executionStatus == "cancelled" or executionStatus == "canceled" or executionStatus == "completed" or executionStatus == "finished" or executionStatus == "executed" %}{% continue %}{% endif %}
+{% unless execution.id %}{% continue %}{% endunless %}
+{% assign executionDeadlineEpoch = 0 %}
+{% if execution.initialDeadlineDate %}{% assign executionDeadlineEpoch = execution.initialDeadlineDate | date: "%s" | plus: 0 %}{% endif %}
+{% if executionDeadlineEpoch != 0 and buildEpoch >= executionDeadlineEpoch %}{% continue %}{% endif %}
+{% assign openExecutions = openExecutions | push: execution %}
+{% if executionDeadlineEpoch == 0 %}{% assign openDeadlineEpoch = -1 %}{% elsif openDeadlineEpoch != -1 and executionDeadlineEpoch > openDeadlineEpoch %}{% assign openDeadlineEpoch = executionDeadlineEpoch %}{% endif %}
+{% endfor %}
 <!DOCTYPE html>
 <html lang="{{ site.language }}" class="no-js">
 {% include head.html %}
@@ -10,6 +39,7 @@
     {% include um-header.html %}
     {% endif %}
     {% include header.html %}
+    {% include breadcrumbs.html %}
     <section class="course {% if site.two_columns_layout %}two-columns{% else %}one-column{% endif %}">
         <article role="article" class="course-content">
 
@@ -41,8 +71,11 @@
                 </p>
 
 
-                {% if page.pdfVisible and page.pdfUrl %}
-                <div style="margin-top:20px; margin-left: 20px;">
+                {% assign showSyllabus = false %}
+                {% if page.pdfVisible and page.pdfUrl %}{% assign showSyllabus = true %}{% endif %}
+                {% if showSyllabus or closedCourse == false %}
+                <div class="course-header-actions">
+                    {% if showSyllabus %}
                     <a href="{{ page.pdfUrl }}"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -61,6 +94,29 @@
                         <i class="fas fa-file-pdf"></i>
                         <span data-sl>Poglej celotni učni načrt</span><span data-en>View the full syllabus</span>
                     </a>
+                    {% endif %}
+
+                    {% if closedCourse == false and openExecutions.size > 0 %}
+                    {% assign firstOpen = openExecutions | first %}
+                    <a class="course-register-button" {% if openExecutions.size == 1 %}data-pass-lang href="{{ domain }}/execution/{{ page.id }}/{{ firstOpen.id }}"{% else %}href="#izvedbe"{% endif %}{% if openDeadlineEpoch > 0 %} data-deadline-epoch="{{ openDeadlineEpoch }}"{% endif %}>
+                        <i class="fas fa-arrow-right"></i>
+                        {% if openExecutions.size == 1 and firstOpen.filled %}
+                        <span data-sl>Prijava v čakalno vrsto</span><span data-en>Join the waiting list</span>
+                        {% else %}
+                        <span data-sl>Prijava na termin</span><span data-en>Register for a session</span>
+                        {% endif %}
+                    </a>
+                    {% endif %}
+                    {% if closedCourse == false %}
+                    <a class="course-notify-button{% if openExecutions.size > 0 %} is-secondary{% endif %}" data-pass-lang href="{{ domain }}/course/{{ page.id }}/interest-registration">
+                        <i class="far fa-bell"></i>
+                        {% if visibleExecutions.size > 0 %}
+                        <span data-sl>Obveščajte me o novih terminih</span><span data-en>Notify me about new sessions</span>
+                        {% else %}
+                        <span data-sl>Obvestite me, ko bo razpisan termin</span><span data-en>Notify me when a session is announced</span>
+                        {% endif %}
+                    </a>
+                    {% endif %}
                 </div>
                 {% endif %}
             </header>
@@ -72,9 +128,10 @@
                     class="course-cover">
                 {% endif %}
 
-                <p class="course-description">
-                    <span data-sl>{{ page.descriptionSl | strip | newline_to_br | replace: "  ", "&nbsp;&nbsp;&nbsp;&nbsp;" }}</span><span data-en>{{ page.descriptionEn | default: page.descriptionSl | strip | newline_to_br | replace: "  ", "&nbsp;&nbsp;&nbsp;&nbsp;" }}</span>
-                </p>
+                <div class="course-description">
+                    <div data-sl>{% include paragraphs.html text=page.descriptionSl %}</div>
+                    <div data-en>{% include paragraphs.html text=page.descriptionEn fallback=page.descriptionSl %}</div>
+                </div>
 
                 {{ content }}
 
@@ -165,6 +222,37 @@
                     </div>
                     {% endif %}
 
+                    {% if page.contributingLecturers and page.contributingLecturers.size > 0 %}
+                    <div class="icon-description-container">
+                        <div class="inside-icon-description">
+                            <i class="fas fa-users"></i>
+                            <div class="description-data">
+                                <p class="desc"><strong><span data-sl>Izvajalci</span><span data-en>Instructors</span></strong></p>
+                                <ul class="lecturers">
+                                    {% for l in page.contributingLecturers %}
+                                    {% assign lecturerDescription = l.description | strip %}
+                                    {% assign surnameInitial = l.surname | slice: 0 %}{% assign lecturerInitials = l.name | slice: 0 | append: surnameInitial %}
+                                    <li class="lecturer{% if lecturerDescription == "" %} lecturer--compact{% endif %}">
+                                        <div class="lecturer__head">
+                                            <span class="lecturer__avatar" aria-hidden="true">{{ lecturerInitials }}</span>
+                                            <div class="lecturer__id">
+                                                <p class="lecturer__name">{% if l.titlePrefix %}<span class="lecturer__title">{{ l.titlePrefix }}</span> {% endif %}{{ l.name }} {{ l.surname }}</p>
+                                                {% if l.faculty.title %}
+                                                <p class="lecturer__org"><span data-sl>{{ l.faculty.title }}</span><span data-en>{{ l.faculty.titleEn | default: l.faculty.title }}</span></p>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        {% if lecturerDescription != "" %}
+                                        <div class="lecturer__bio">{% include expandable-text.html text=lecturerDescription %}</div>
+                                        {% endif %}
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
                     {% if page.targetGroupDefinition and page.targetGroupDefinition.targetGroupDefinitionSl != "" %}
                     <div class="icon-description-container">
                         <div class="inside-icon-description">
@@ -201,14 +289,14 @@
                         <div class="inside-icon-description">
                             <i class="fas fa-paperclip"></i>
                             <div class="description-data">
-                                <p class="desc"><strong><span data-sl>Raven in stopnja kvalifikacije po SOK in EOK</span><span data-en>Level and degree of qualification according to SQF and EQF</span></strong>
+                                <p class="desc"><strong><span data-sl>Raven in stopnja mikrodokazila po SOK in EOK</span><span data-en>Level and degree of the micro-credential according to SQF and EQF</span></strong>
                                 </p>
                                 <p>
                                     {% if page.metadata.qualificationLevels.soksqf %}
-                                    SOK/SQF: <span data-sl>{{ page.metadata.qualificationLevels.soksqf.valueSl }}</span><span data-en>{{ page.metadata.qualificationLevels.soksqf.valueEn | default: page.metadata.qualificationLevels.soksqf.valueSl }}</span>
+                                    <span data-sl>SOK: {{ page.metadata.qualificationLevels.soksqf.valueSl }}</span><span data-en>SQF: {{ page.metadata.qualificationLevels.soksqf.valueEn | default: page.metadata.qualificationLevels.soksqf.valueSl }}</span>
                                     {% endif %}
                                     {% if page.metadata.qualificationLevels.eokeqf %}
-                                    <br>EOK/EQF: <span data-sl>{{ page.metadata.qualificationLevels.eokeqf.valueSl }}</span><span data-en>{{ page.metadata.qualificationLevels.eokeqf.valueEn | default: page.metadata.qualificationLevels.eokeqf.valueSl }}</span>
+                                    <br><span data-sl>EOK: {{ page.metadata.qualificationLevels.eokeqf.valueSl }}</span><span data-en>EQF: {{ page.metadata.qualificationLevels.eokeqf.valueEn | default: page.metadata.qualificationLevels.eokeqf.valueSl }}</span>
                                     {% endif %}
                                     {% if page.metadata.qualificationLevels.eovkqfehea %}
                                     <br><span data-sl>Stopnja:</span><span data-en>Level:</span> <span data-sl>{{ page.metadata.qualificationLevels.eovkqfehea.valueSl }}</span><span data-en>{{ page.metadata.qualificationLevels.eovkqfehea.valueEn | default: page.metadata.qualificationLevels.eovkqfehea.valueSl }}</span>
@@ -353,23 +441,6 @@
                     {% endif %}
 
                     {%- comment -%} EXECUTIONS (dates + details); each links straight to its registration page on the catalog frontend {%- endcomment -%}
-                    {% assign domain = site.data.catalog.catalogDomain %}
-                    {% unless domain contains "://" %}
-                    {% assign domain = "https://" | append: domain %}
-                    {% endunless %}
-
-                    {%- comment -%} Zaprti tip: every izvedba is for a vnaprej dogovorjena skupina, none is published (the feed already leaves them out); a mixed course simply lists its open ones {%- endcomment -%}
-                    {% assign closedCourse = false %}
-                    {% if page.metadata.closedExecutions == true %}{% assign closedCourse = true %}{% endif %}
-
-                    {% assign buildEpoch = site.time | date: "%s" | plus: 0 %}
-                    {% assign visibleExecutions = "" | split: "," %}
-                    {% for execution in page.executions %}
-                    {% assign executionEndEpoch = 0 %}
-                    {% if execution.endDate %}{% assign executionEndEpoch = execution.endDate | date: "%s" | plus: 0 %}{% endif %}
-                    {% if executionEndEpoch == 0 or executionEndEpoch > buildEpoch %}{% assign visibleExecutions = visibleExecutions | push: execution %}{% endif %}
-                    {% endfor %}
-
                     {% if closedCourse %}
                     <div class="icon-description-container">
                         <div class="inside-icon-description">
@@ -381,7 +452,7 @@
                         </div>
                     </div>
                     {% elsif visibleExecutions.size > 0 %}
-                    <div class="icon-description-container course-executions">
+                    <div class="icon-description-container course-executions" id="izvedbe">
                         <div class="inside-icon-description">
                             <i class="fas fa-calendar-alt"></i>
                             <div class="description-data">
@@ -396,10 +467,6 @@
 
                 </div>
 
-                {%- comment -%} Course-level interest registration (catalog `/course/:courseId/interest-registration`): notified about new sessions {%- endcomment -%}
-                {% if closedCourse == false %}
-                <p class="course-notify"><a data-pass-lang href="{{ domain }}/course/{{ page.id }}/interest-registration"><i class="far fa-bell"></i> <span data-sl>Obveščajte me o novih terminih</span><span data-en>Notify me about new sessions</span></a></p>
-                {% endif %}
 
             </section>
 

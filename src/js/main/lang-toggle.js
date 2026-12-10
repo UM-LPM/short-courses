@@ -51,3 +51,28 @@ var _initLang = document.documentElement.classList.contains('lang-en') ? 'en' : 
 setLangCookie(_initLang);
 updatePlaceholders(_initLang);
 updateLangLinks(_initLang);
+
+function a11yParam() {
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem('asw-user-settings')); } catch (e) {}
+  var states = (saved && saved.states) || {};
+  var tokens = ['line-height', 'letter-spacing', 'highlight-links', 'stop-animations']
+    .filter(function (key) { return states[key]; });
+  if (states.contrast) tokens.push('contrast:' + states.contrast);
+  if (states.fontSize && Number(states.fontSize) !== 1) tokens.push('fs:' + Number(states.fontSize));
+  return tokens.length ? tokens.join(',') : 'none';
+}
+
+function passA11ySettings(event) {
+  var link = event.target.closest && event.target.closest('a[data-pass-lang]');
+  if (!link) return;
+  try {
+    var url = new URL(link.href);
+    url.searchParams.set('a11y', a11yParam());
+    link.href = url.toString();
+  } catch (e) {}
+}
+
+['click', 'auxclick', 'contextmenu'].forEach(function (type) {
+  document.addEventListener(type, passA11ySettings, true);
+});

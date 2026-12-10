@@ -803,7 +803,7 @@ a {
     }
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .blockGrid.conCarBG {
         -ms-flex-wrap: wrap;
         flex-wrap: wrap;
@@ -854,7 +854,7 @@ div + .logoBG {
     margin-top:60px
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     div + .logoBG {
         margin-top: 20px
     }
@@ -1009,7 +1009,7 @@ i {
     left:auto
 }
 
-@media (min-width: 1082px) {
+@media (min-width: 1341px) {
     .dropdown.dropdown--hmi .dropdown__trigger
     .button {
         padding-left: 1rem;
@@ -1323,7 +1323,7 @@ h3 {
     font-weight:bold
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .header__left
     img {
         width:100%
@@ -1351,7 +1351,7 @@ h3 {
     background:#003b4f
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .header + main {
         padding-top:55px
     }
@@ -1413,7 +1413,7 @@ p {
     top:0
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .header
     .logo {
         max-width:90px
@@ -1444,7 +1444,7 @@ p {
     box-shadow:0px 0px 6px 0 rgba(0, 0, 0, 0.16)
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .header__inner {
         height: 100%;
         padding: 20px;
@@ -1481,7 +1481,7 @@ p {
     }
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .header__left {
         width: auto;
         height: auto;
@@ -1505,7 +1505,7 @@ p {
     }
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .header__right {
         -webkit-box-flex: 1;
         -ms-flex: 1;
@@ -1549,7 +1549,7 @@ a {
     }
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .header__top {
         display:none
     }
@@ -1570,7 +1570,7 @@ a {
     justify-content:space-between
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .header__bottom {
         height: auto;
         padding: 0;
@@ -1621,7 +1621,7 @@ a {
     overflow:hidden
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .header__mobileNav {
         display: block;
         position: fixed;
@@ -1689,7 +1689,7 @@ a {
     }
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .header__search {
         padding:20px
     }
@@ -1705,7 +1705,7 @@ a {
     pointer-events:all
 }
 
-@media (min-width: 1081px) {
+@media (min-width: 1341px) {
     .header.header--dense {
         top: -40px
     }
@@ -1717,14 +1717,14 @@ a {
     }
 }
 
-@media (min-width: 1081px) and(max-width: 1481px) {
+@media (min-width: 1341px) and(max-width: 1481px) {
     .header.header--dense
     .logo {
         top:2px
     }
 }
 
-@media (min-width: 1081px) {
+@media (min-width: 1341px) {
     .header.header--dense .dropdown.dropdown--hmiDesktop {
         width: 40px;
         margin: 5px;
@@ -1764,7 +1764,7 @@ a {
     background:#003b4f
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .header + main {
         padding-top:80px
     }
@@ -1789,7 +1789,7 @@ a {
     content: "\e910"
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .header {
         height: 80px;
         border-bottom-width:2px
@@ -2511,7 +2511,7 @@ button.subMenuToggle {
     font-size:1rem
 }
 
-@media (min-width: 1081px) {
+@media (min-width: 1341px) {
     .cNav > ul > li > button button.subMenuToggle, .cNav > ul > li > a
     button.subMenuToggle {
         padding: 20px
@@ -2527,7 +2527,7 @@ button.subMenuToggle {
     }
 }
 
-@media (min-width: 1081px) {
+@media (min-width: 1341px) {
     .cNav > ul > li ul
     button.subMenuToggle {
         display:none !important
@@ -2539,7 +2539,7 @@ button.subMenuToggle {
     color:var(--theme-color)
 }
 
-@media (min-width: 1081px) {
+@media (min-width: 1341px) {
     .cNav > ul > li:last-child:not(:first-child) > ul {
         left: auto;
         right: 0
@@ -2633,7 +2633,7 @@ button.subMenuToggle {
     content: "\e90b"
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .cNav {
         width: calc(100% + 40px);
         margin: 0
@@ -3289,16 +3289,6 @@ body.wp-admin-toolbar #wpadminbar #wp-admin-bar-new-content, body.wp-admin-toolb
     display: none !important
 }
 
-::-webkit-scrollbar {
-    background: none;
-    width: 5px;
-    height:5px
-}
-
-::-webkit-scrollbar-thumb {
-    background:#003b4f
-}
-
 ::-moz-selection {
     background: #006b8e;
     color:#fff !important
@@ -3491,7 +3481,7 @@ p:last-child {
     }
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .font--size-140 {
         font-size:100px
     }
@@ -3514,7 +3504,7 @@ p:last-child {
     }
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .font--size-160 {
         font-size:100px
     }
@@ -3537,7 +3527,7 @@ p:last-child {
     }
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     .font--size-80 {
         font-size:40px
     }
@@ -3644,13 +3634,13 @@ p:last-child {
     box-shadow:none !important
 }
 
-@media (min-width: 1081px) {
+@media (min-width: 1341px) {
     [data-mobile] {
         display:none !important
     }
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     [data-desktop] {
         display:none !important
     }
@@ -3662,7 +3652,7 @@ p:last-child {
     }
 }
 
-@media (max-width: 1081px) {
+@media (max-width: 1340px) {
     [data-mobile-lg][data-to-mobile] {
         display:none !important
     }

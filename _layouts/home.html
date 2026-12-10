@@ -32,7 +32,9 @@ layout: main
         {% include course-filters.html %}
     {% endif %}
     <div id="catalog">
-        <section id="grid" class="row flex-grid">
+        {% assign catalogDomain = site.data.catalog.catalogDomain %}
+        {% unless catalogDomain contains "://" %}{% assign catalogDomain = "https://" | append: catalogDomain %}{% endunless %}
+        <section id="grid" class="row flex-grid" data-catalog-domain="{{ catalogDomain }}">
         </section>
 
         <p class="course-filters__empty" id="course-empty" hidden>

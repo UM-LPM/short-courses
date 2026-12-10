@@ -129,7 +129,8 @@ html.theme-dark {
       color: $dLink;
     }
 
-    .course-dates {
+    .course-dates,
+    .course-notify-link {
       color: #d9cf5b;
     }
 
@@ -153,6 +154,7 @@ html.theme-dark {
 
       .category span,
       .course-dates,
+      .course-notify-link,
       .course-author,
       .box-body p {
         color: #fff;

@@ -72,4 +72,74 @@
             document.documentElement.classList.add('theme-' + theme);
         })();
     </script>
+    <script src="{{ '/assets/js/vendor/sienna.min.js' | prepend: site.baseurl }}" data-asw-position="bottom-right" defer></script>
+    <script>
+        function openAccessibilityMenu() {
+            var btn = document.querySelector('.asw-menu-btn');
+            if (!btn) return;
+            btn.click();
+            var tries = 0;
+            (function fixStatementLink() {
+                var link = document.getElementById('asw-statement-link');
+                if (link) {
+                    link.href = '{{ "/izjava-o-dostopnosti/" | prepend: site.baseurl }}';
+                    link.removeAttribute('target');
+                    link.innerHTML = '<span data-sl>Izjava o dostopnosti</span><span data-en>Accessibility statement</span>';
+                } else if (tries++ < 50) {
+                    setTimeout(fixStatementLink, 50);
+                }
+            })();
+        }
+
+        try {
+            var aswSaved = JSON.parse(localStorage.getItem('asw-user-settings'));
+            if (aswSaved && aswSaved.states) {
+                var aswKept = {};
+                ['fontSize', 'line-height', 'letter-spacing', 'highlight-links', 'stop-animations', 'contrast'].forEach(function (key) {
+                    if (key in aswSaved.states) aswKept[key] = aswSaved.states[key];
+                });
+                if (/^(light|dark)-contrast$/.test(aswKept.contrast)) delete aswKept.contrast;
+                aswSaved.states = aswKept;
+                delete aswSaved.activeProfile;
+                localStorage.setItem('asw-user-settings', JSON.stringify(aswSaved));
+            }
+        } catch (e) {}
+
+        (function () {
+            var TEXT = 'h1,h2,h3,h4,h5,h6,p,a,dl,dt,li,ol,th,td,span,blockquote,.asw-text';
+            var ICONS = ['material-icons','fa','fa-solid','fa-regular','fa-brands','glyphicon','icon','mdi','ion','svg-icon','iconfont','emoji-icon','bi','octicon','feather','heroicon','bx','ri'];
+
+            function scale() {
+                try {
+                    var saved = JSON.parse(localStorage.getItem('asw-user-settings'));
+                    return Number(saved && saved.states && saved.states.fontSize) || 1;
+                } catch (e) { return 1; }
+            }
+
+            function apply(root) {
+                var factor = scale();
+                if (factor === 1) return;
+                var els = [];
+                if (root.matches(TEXT)) els.push(root);
+                els.push.apply(els, root.querySelectorAll(TEXT));
+                els = els.filter(function (el) {
+                    return !el.dataset.aswOrgFontSize && !el.closest('.asw-menu, .asw-widget, .asw-container') &&
+                        !ICONS.some(function (c) { return el.classList.contains(c); });
+                });
+                var sizes = els.map(function (el) { return parseFloat(getComputedStyle(el).fontSize); });
+                els.forEach(function (el, i) {
+                    el.dataset.aswOrgFontSize = String(sizes[i]);
+                    el.style.fontSize = (sizes[i] * factor) + 'px';
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                new MutationObserver(function (mutations) {
+                    mutations.forEach(function (m) {
+                        m.addedNodes.forEach(function (node) { if (node.nodeType === 1) apply(node); });
+                    });
+                }).observe(document.body, { childList: true, subtree: true });
+            });
+        })();
+    </script>
 </head>

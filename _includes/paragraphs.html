@@ -1,0 +1,11 @@
+{%- capture nl %}
+{% endcapture -%}
+{%- assign blankLine = nl | append: nl -%}
+{%- assign paragraphText = include.text | default: include.fallback | strip -%}
+{%- assign paragraphBlocks = paragraphText | split: blankLine -%}
+{%- for block in paragraphBlocks -%}
+{%- assign paragraph = block | strip -%}
+{%- if paragraph != "" -%}
+<p>{{ paragraph | newline_to_br | replace: "  ", "&nbsp;&nbsp;&nbsp;&nbsp;" }}</p>
+{%- endif -%}
+{%- endfor -%}

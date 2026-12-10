@@ -153,6 +153,13 @@ document.addEventListener('DOMContentLoaded', function () {
         if (notice) notice.hidden = false;
     }
 
+    var headerRegister = document.querySelector('.course-register-button[data-deadline-epoch]');
+    if (headerRegister && now >= Number(headerRegister.getAttribute('data-deadline-epoch'))) {
+        headerRegister.remove();
+        var notify = document.querySelector('.course-notify-button.is-secondary');
+        if (notify) notify.classList.remove('is-secondary');
+    }
+
     var executions = document.querySelectorAll('.execution[data-end-epoch]');
     for (var j = 0; j < executions.length; j++) {
         if (now >= Number(executions[j].getAttribute('data-end-epoch'))) executions[j].remove();

@@ -11,6 +11,10 @@ menu:
   - title: Pogoji, politika zasebnosti in dostopnost
     title_en: Terms, privacy policy and accessibility
     url: /pomoc-uporabnikom
+  - title: Za delovne organizacije
+    title_en: For organisations
+    url: /za-delovne-organizacije
+    only_um_microcredentials: true
   - title: Kontakt
     title_en: Contact
     url: /kontakt

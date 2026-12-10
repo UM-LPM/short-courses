@@ -324,3 +324,29 @@ p.documents__description {
 .course-content .about-page span[style*="Sweetly Broken"] {
   margin-top: 0 !important;
 }
+
+.organizations-page__action {
+  margin: rem(24px) 0 rem(8px);
+}
+
+.course-content .organizations-page a.organizations-page__button {
+  display: inline-block;
+  padding: rem(12px) rem(22px);
+  background: $themeColor;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-radius: 4px;
+
+  &:hover,
+  &:focus {
+    background: #003b4f;
+    color: #fff;
+  }
+}
+
+.organizations-page__note {
+  font-size: 0.9em;
+  color: #555;
+}

@@ -1,7 +1,6 @@
 <!-- UM.si header, fetched from https://www.um.si (SL) and https://www.um.si/en/ (EN) on 2026-08-12.
      Both language versions are included; html.lang-sl / html.lang-en (see head.html + lang-toggle.js)
-     decides which one is visible. um.si language links are replaced by the local toggleLang() button;
-     um.si accessibility-widget buttons are omitted (widget not loaded on this site). -->
+     decides which one is visible. um.si language links are replaced by the local toggleLang() button. -->
 <header class="header" data-sl aria-label="Glava">
             <div class="header__inner">
                 <div class="header__left">
@@ -164,7 +163,8 @@
                         <div data-desktop>
                             <div class="buttonContainer">
                                 <button type="button" id="lang-toggle" onclick="toggleLang()" class="button button--md button--outlined button--icon langToggle" aria-label="Switch language to English"><strong style="text-transform:uppercase;">en</strong></button>
-                                {% include theme-toggle-button.html %}                                
+                                {% include theme-toggle-button.html %}
+                                {% include accessibility-button.html %}                                
                                                                   <div class="dropdown dropdown--quick-links dropdown--hmiDesktop">
                                     <div class="dropdown__trigger">
                                         <button class="button button--md bg--green button--icon" aria-haspopup="true" aria-expanded="false" aria-label="Fakultete"><span><i class="icon-hat" aria-hidden="true"></i></span></button>
@@ -206,7 +206,8 @@
                         <div data-mobile>
                             <div class="buttonContainer">
                                 <button type="button" id="lang-toggle-mobile" onclick="toggleLang()" class="button button--md button--outlined button--icon langToggle" aria-label="Switch language to English"><strong style="text-transform:uppercase;">en</strong></button>
-                                {% include theme-toggle-button.html %}                                
+                                {% include theme-toggle-button.html %}
+                                {% include accessibility-button.html %}                                
                                 <button aria-haspopup="true" aria-expanded="false" aria-label="Prikaži / skrij navigacijo" class="button button--md button--outlined button--icon navToggle"><i class="icon-menu"></i></button>
                             </div>
                         </div>
@@ -440,7 +441,8 @@
                         <div data-desktop>
                             <div class="buttonContainer">
                                 <button type="button" id="lang-toggle-en" onclick="toggleLang()" class="button button--md button--outlined button--icon langToggle" aria-label="Preklopi jezik v slovenščino"><strong style="text-transform:uppercase;">sl</strong></button>
-                                {% include theme-toggle-button.html %}                                
+                                {% include theme-toggle-button.html %}
+                                {% include accessibility-button.html %}                                
                                                                   <div class="dropdown dropdown--quick-links dropdown--hmiDesktop">
                                     <div class="dropdown__trigger">
                                         <button class="button button--md bg--green button--icon" aria-haspopup="true" aria-expanded="false" aria-label="Fakultete"><span><i class="icon-hat" aria-hidden="true"></i></span></button>
@@ -482,7 +484,8 @@
                         <div data-mobile>
                             <div class="buttonContainer">
                                 <button type="button" id="lang-toggle-mobile-en" onclick="toggleLang()" class="button button--md button--outlined button--icon langToggle" aria-label="Preklopi jezik v slovenščino"><strong style="text-transform:uppercase;">sl</strong></button>
-                                {% include theme-toggle-button.html %}                                
+                                {% include theme-toggle-button.html %}
+                                {% include accessibility-button.html %}                                
                                 <button aria-haspopup="true" aria-expanded="false" aria-label="Prikaži / skrij navigacijo" class="button button--md button--outlined button--icon navToggle"><i class="icon-menu"></i></button>
                             </div>
                         </div>

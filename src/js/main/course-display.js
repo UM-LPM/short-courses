@@ -181,6 +181,12 @@
             ? `<h3 class="course-dates" style="margin-top:0;">${datesString}</h3>`
             : "";
 
+        const grid = document.getElementById("grid");
+        const catalogDomain = grid ? grid.dataset.catalogDomain : "";
+        const notifyHtml = !datesString && !course.closed && course.courseId && catalogDomain
+            ? `<a class="course-notify-link" data-pass-lang href="${catalogDomain}/course/${course.courseId}/interest-registration?lang=${currentLang()}"><i class="far fa-bell"></i> ${bilingual("Obvestite me, ko bo razpisan termin", "Notify me when a session is announced")}</a>`
+            : "";
+
         const authorsHtml = authors
             ? `<h3 class="course-author" style="margin-top:0;">${bilingual(authors, authorsEn)}</h3>`
             : "";
@@ -197,6 +203,7 @@
       </a>
 
       <div class="box-info">
+        ${notifyHtml}
         <a class="course-link" href="${course.url}">
           ${datesHtml}
           ${authorsHtml}

@@ -1,0 +1,36 @@
+{%- assign crumbParent = nil -%}
+{%- assign crumbParentSl = nil -%}
+{%- assign crumbParentEn = nil -%}
+{%- if page.text_document -%}
+    {%- assign catalogDocument = site.data.catalog.documents | where: "id", page.text_document | first -%}
+    {%- if catalogDocument -%}
+        {%- assign crumbParent = site.pages | where: "permalink", "/pomoc-uporabnikom/" | first -%}
+        {%- if crumbParent -%}
+            {%- assign crumbParentSl = crumbParent.title -%}
+            {%- assign crumbParentEn = crumbParent.title_en | default: crumbParent.title -%}
+        {%- endif -%}
+    {%- else -%}
+        {%- for course in site.data.courses -%}
+            {%- assign courseDocument = course.documents | where: "id", page.text_document | first -%}
+            {%- if courseDocument -%}
+                {%- assign crumbParent = site.pages | where: "id", course.id | first -%}
+                {%- assign crumbParentSl = course.titleSl -%}
+                {%- assign crumbParentEn = course.titleEn | default: course.titleSl -%}
+                {%- break -%}
+            {%- endif -%}
+        {%- endfor -%}
+    {%- endif -%}
+{%- endif -%}
+{%- assign crumbSl = page.titleSl | default: page.title -%}
+{%- assign crumbEn = page.titleEn | default: page.title_en | default: crumbSl -%}
+<nav class="breadcrumbs" aria-label="Drobtinice / Breadcrumbs">
+    <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item"><a href="{{ site.baseurl }}/"><span data-sl>Domov</span><span data-en>Home</span></a></li>
+        {%- if crumbParent -%}
+        <li class="breadcrumbs__item"><a href="{{ crumbParent.url | prepend: site.baseurl }}"><span data-sl>{{ crumbParentSl }}</span><span data-en>{{ crumbParentEn }}</span></a></li>
+        {%- endif -%}
+        {%- if crumbSl -%}
+        <li class="breadcrumbs__item" aria-current="page"><span data-sl>{{ crumbSl }}</span><span data-en>{{ crumbEn }}</span></li>
+        {%- endif -%}
+    </ol>
+</nav>

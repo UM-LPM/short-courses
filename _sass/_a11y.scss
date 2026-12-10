@@ -1,0 +1,546 @@
+.asw-widget .asw-menu-btn {
+  display: none !important;
+}
+
+.asw-menu .asw-card:has(#asw-language),
+.asw-menu .asw-card:has(> .asw-items.profiles),
+.asw-menu .asw-card:has(> .asw-items.visual-navigation),
+.asw-menu .asw-btn[data-key="font-weight"],
+.asw-menu .asw-btn[data-key="highlight-title"],
+.asw-menu .asw-btn[data-key="hide-images"],
+.asw-menu .asw-btn[data-key="image-tooltips"],
+.asw-menu .asw-btn[data-key="readable-font"],
+.asw-menu .asw-btn[data-key="light-contrast"],
+.asw-menu .asw-btn[data-key="dark-contrast"],
+.asw-menu .asw-footer-powered {
+  display: none !important;
+}
+
+html .asw-menu,
+html .asw-widget {
+  --asw-primary: #{$umBlue} !important;
+}
+
+html .asw-menu .asw-menu-header {
+  background: $umBlue !important;
+}
+
+.a11yToggle {
+  cursor: pointer;
+}
+
+.course-content .course-description {
+  margin: rem(30px) 0 rem(21.6px);
+}
+
+.a11yToggle__icon {
+  display: block;
+  width: rem(24px);
+  height: rem(24px);
+  margin: 0 auto;
+  fill: currentColor;
+}
+
+.a11yToggle__ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.breadcrumbs {
+  @include mainFont(700);
+  max-width: rem(1300px);
+  margin: 0 auto;
+  padding: rem(8px) rem(20px) 0;
+  font-size: rem(13px);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #6b6f73;
+
+  @include media(">=sm") {
+    font-size: rem(15px);
+  }
+}
+
+.breadcrumbs__list {
+  display: inline-block;
+  margin: 0;
+  padding: rem(5px) rem(12px);
+  background: #eef1f3;
+  border-radius: rem(4px);
+  line-height: 1.6;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumbs__item {
+  display: inline;
+  margin: 0;
+
+  & + &::before {
+    content: "";
+    display: inline-block;
+    width: rem(6px);
+    height: rem(6px);
+    margin: 0 rem(9px) 0 rem(6px);
+    vertical-align: 0.12em;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $themeColor;
+      text-decoration: underline;
+    }
+  }
+}
+
+html.theme-dark .breadcrumbs {
+  color: #a5b1b9;
+
+  .breadcrumbs__list {
+    background: #1a2329;
+  }
+
+  .breadcrumbs__item a:hover,
+  .breadcrumbs__item a:focus-visible {
+    color: #7cc8e8;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+  background-color: #e8eef1;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #5f8494;
+  border: 3px solid #e8eef1;
+  border-radius: 7px;
+
+  &:hover {
+    background-color: #00566f;
+  }
+}
+
+::-webkit-scrollbar-corner {
+  background-color: #e8eef1;
+}
+
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-color: #5f8494 #e8eef1;
+  }
+
+  html.theme-dark {
+    scrollbar-color: #6f8794 #1a2329;
+  }
+}
+
+html.theme-dark {
+  ::-webkit-scrollbar,
+  ::-webkit-scrollbar-corner {
+    background-color: #1a2329;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #6f8794;
+    border-color: #1a2329;
+
+    &:hover {
+      background-color: #9fb4bf;
+    }
+  }
+}
+
+body,
+body.has-push-menu:not(.push-menu-to-right) {
+  overflow-x: auto;
+}
+
+.course-content {
+  overflow-x: visible;
+}
+
+aside.sidebar {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.header__bottom .mainNav {
+  min-width: 0;
+}
+
+.header__bottom > div {
+  flex-shrink: 0;
+}
+
+@media (max-width: 1700px) {
+  .mainNav > ul > li > button,
+  .mainNav > ul > li > a {
+    padding: 10px 14px;
+    font-size: 18px;
+  }
+
+  .mainNav > ul > li:first-child > button,
+  .mainNav > ul > li:first-child > a {
+    margin-left: -14px;
+  }
+}
+
+.course-content .description-data .lecturers {
+  display: flex;
+  flex-direction: column;
+  gap: rem(12px);
+  max-width: none;
+  margin: rem(10px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-content .description-data .lecturer {
+  margin: 0;
+  padding: rem(16px) rem(18px);
+  background: #fff;
+  border: 1px solid #e1e5e8;
+  border-radius: rem(8px);
+  line-height: 1.5;
+
+  &.lecturer--compact {
+    padding-top: rem(12px);
+    padding-bottom: rem(12px);
+  }
+
+  .lecturer__head {
+    display: flex;
+    align-items: center;
+    gap: rem(14px);
+  }
+
+  .lecturer__avatar {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(48px);
+    height: rem(48px);
+    border-radius: 50%;
+    background: rgba($themeColor, 0.1);
+    color: $themeColor;
+    @include mainFont(700);
+    font-size: rem(17px);
+    letter-spacing: 0.04em;
+  }
+
+  .lecturer__id {
+    min-width: 0;
+  }
+
+  .lecturer__name,
+  .lecturer__org {
+    margin: 0;
+    padding: 0;
+    line-height: 1.35;
+  }
+
+  .lecturer__name {
+    @include mainFont(700);
+    font-size: rem(18px);
+  }
+
+  .lecturer__title {
+    display: block;
+    @include mainFont(400);
+    font-size: rem(14px);
+    color: #6b6f73;
+  }
+
+  .lecturer__org {
+    margin-top: rem(2px);
+    font-size: rem(15px);
+    color: #6b6f73;
+  }
+
+  .lecturer__bio {
+    margin-top: rem(12px);
+    padding-top: rem(12px);
+    border-top: 1px solid #e1e5e8;
+  }
+
+  .expandable__content p {
+    margin: 0 0 rem(6px);
+    padding: 0;
+    font-size: rem(16px);
+    line-height: 1.6;
+  }
+  .expandable__toggle {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+html.theme-dark .course-content .description-data .lecturer {
+  background: $dSurface;
+  border-color: $dBorder;
+
+  .lecturer__avatar {
+    background: rgba($dLink, 0.14);
+    color: $dLink;
+  }
+
+  .lecturer__title,
+  .lecturer__org {
+    color: $dMuted;
+  }
+
+  .lecturer__bio {
+    border-top-color: $dBorder;
+  }
+
+  .expandable.is-collapsed .expandable__content::after {
+    background: linear-gradient(to bottom, rgba($dSurface, 0), $dSurface);
+  }
+}
+
+.expandable {
+  .expandable__content {
+    position: relative;
+  }
+
+  &.is-collapsed .expandable__content {
+    max-height: rem(28.8px * 5);
+    overflow: hidden;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: rem(40px);
+      background: linear-gradient(to bottom, rgba(#fff, 0), #fff);
+      pointer-events: none;
+    }
+  }
+
+  .expandable__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: rem(6px);
+    margin-top: rem(6px);
+    padding: rem(2px) 0;
+    background: none;
+    border: 0;
+    color: $darkThemeBlue;
+    @include mainFont(700);
+    font-size: rem(16px);
+    cursor: pointer;
+
+    &[hidden] {
+      display: none;
+    }
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+
+    i {
+      font-size: rem(12px);
+      transition: transform 0.2s;
+    }
+  }
+
+  &.is-collapsed .expandable__less,
+  &:not(.is-collapsed) .expandable__more {
+    display: none;
+  }
+
+  &:not(.is-collapsed) .expandable__toggle i {
+    transform: rotate(180deg);
+  }
+}
+
+html.theme-dark .expandable {
+  &.is-collapsed .expandable__content::after {
+    background: linear-gradient(to bottom, rgba($dBg, 0), $dBg);
+  }
+
+  .expandable__toggle {
+    color: #7fc4de;
+  }
+}
+
+.course-content .expandable__toggle {
+  margin-left: rem(20px);
+}
+
+.course-content .data-container .icon-description-container .inside-icon-description .expandable__toggle i {
+  margin: 0;
+  color: inherit;
+}
+
+.course-content .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(6px) rem(6px);
+  max-width: rem(820px);
+  margin: rem(24px) auto 0;
+  padding: 0 rem(20px);
+
+  a,
+  a.intended {
+    margin: 0;
+    padding: 0 rem(7px);
+  }
+}
+
+html.theme-dark .course-content .tags a {
+  border-color: rgba(124, 200, 232, 0.45);
+}
+
+.course-content .course-description p,
+.course-content .description-data > p:not(.desc) {
+  text-align: justify;
+  hyphens: auto;
+}
+
+@include media(">=sm") {
+  .course.two-columns {
+    max-width: rem(1180px);
+  }
+
+  .course.two-columns > .course-content {
+    flex: 0 1 rem(780px);
+    max-width: rem(780px);
+  }
+
+  .course.two-columns > .see-also {
+    flex: 1 1 rem(360px);
+    max-width: rem(400px);
+  }
+}
+
+.course-content img.course-cover {
+  width: auto;
+  max-width: calc(100% - #{rem(40px)});
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.course-content > header {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.course-content .data-container .icon-description-container .inside-icon-description {
+  align-items: baseline;
+
+  > i {
+    margin-top: 0;
+  }
+}
+
+html.asw-stop-animations {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .box-item:hover,
+  .box-item:hover img,
+  .help-card:hover,
+  .help-card:hover .help-card__open,
+  .execution-register:hover i,
+  .course-register-button:hover {
+    transform: none !important;
+  }
+}
+
+html.theme-dark {
+  .asw-menu {
+    background: $dBg !important;
+    color-scheme: dark;
+
+    * {
+      color: $dText !important;
+    }
+
+    .asw-menu-title,
+    .asw-menu-header * {
+      color: #fff !important;
+    }
+
+    .asw-menu-close {
+      background: $dSurface2 !important;
+
+      svg,
+      svg * {
+        fill: $dText !important;
+      }
+    }
+
+    .asw-card {
+      background: $dSurface !important;
+      border-color: $dBorder !important;
+      box-shadow: none !important;
+    }
+
+    .asw-card-title {
+      color: $dLink !important;
+      opacity: 1;
+    }
+
+    .asw-btn,
+    .asw-adjust-font {
+      background: $dSurface2 !important;
+    }
+
+    .asw-btn:hover {
+      border-color: $dBorder !important;
+    }
+
+    .asw-btn svg,
+    .asw-adjust-font svg {
+      fill: $dText !important;
+    }
+
+    .asw-btn.asw-selected {
+      border-color: $dLink !important;
+      background: rgba(124, 200, 232, 0.15) !important;
+
+      svg,
+      span {
+        fill: $dLink !important;
+        color: $dLink !important;
+      }
+    }
+
+    .asw-adjust-font div[role="button"],
+    .asw-minus {
+      background: $dBorder !important;
+    }
+
+    .asw-footer {
+      background: $dSurface !important;
+      border-top-color: $dBorder !important;
+      box-shadow: none !important;
+    }
+
+    .asw-menu-reset-footer-btn {
+      color: #fff !important;
+    }
+  }
+}
