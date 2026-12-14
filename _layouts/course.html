@@ -209,7 +209,6 @@
 
                     {% if isCMS %}
 
-                    {%- comment -%} NOSILEC = CMS lecturers (not metadata.owner); short name without post-nominal title {%- endcomment -%}
                     {% if page.lecturers and page.lecturers.size > 0 %}
                     <div class="icon-description-container">
                         <div class="inside-icon-description">
@@ -217,37 +216,6 @@
                             <div class="description-data">
                                 <p class="desc"><strong><span data-sl>Nosilec</span><span data-en>Coordinator</span></strong></p>
                                 <p>{% for l in page.lecturers %}{% if l.fullNameWithTitlePrefix %}{{ l.fullNameWithTitlePrefix }}{% else %}{{ l.name }} {{ l.surname }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-                            </div>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                    {% if page.contributingLecturers and page.contributingLecturers.size > 0 %}
-                    <div class="icon-description-container">
-                        <div class="inside-icon-description">
-                            <i class="fas fa-users"></i>
-                            <div class="description-data">
-                                <p class="desc"><strong><span data-sl>Izvajalci</span><span data-en>Instructors</span></strong></p>
-                                <ul class="lecturers">
-                                    {% for l in page.contributingLecturers %}
-                                    {% assign lecturerDescription = l.description | strip %}
-                                    {% assign surnameInitial = l.surname | slice: 0 %}{% assign lecturerInitials = l.name | slice: 0 | append: surnameInitial %}
-                                    <li class="lecturer{% if lecturerDescription == "" %} lecturer--compact{% endif %}">
-                                        <div class="lecturer__head">
-                                            <span class="lecturer__avatar" aria-hidden="true">{{ lecturerInitials }}</span>
-                                            <div class="lecturer__id">
-                                                <p class="lecturer__name">{% if l.titlePrefix %}<span class="lecturer__title">{{ l.titlePrefix }}</span> {% endif %}{{ l.name }} {{ l.surname }}</p>
-                                                {% if l.faculty.title %}
-                                                <p class="lecturer__org"><span data-sl>{{ l.faculty.title }}</span><span data-en>{{ l.faculty.titleEn | default: l.faculty.title }}</span></p>
-                                                {% endif %}
-                                            </div>
-                                        </div>
-                                        {% if lecturerDescription != "" %}
-                                        <div class="lecturer__bio">{% include expandable-text.html text=lecturerDescription %}</div>
-                                        {% endif %}
-                                    </li>
-                                    {% endfor %}
-                                </ul>
                             </div>
                         </div>
                     </div>

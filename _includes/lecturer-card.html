@@ -1,0 +1,17 @@
+{% assign cardLecturer = include.lecturer %}
+{% assign lecturerDescription = include.description | default: cardLecturer.description | strip %}
+{% assign surnameInitial = cardLecturer.surname | slice: 0 %}{% assign lecturerInitials = cardLecturer.name | slice: 0 | append: surnameInitial %}
+<li class="lecturer{% if lecturerDescription == "" %} lecturer--compact{% endif %}">
+    <div class="lecturer__head">
+        <span class="lecturer__avatar" aria-hidden="true">{{ lecturerInitials }}</span>
+        <div class="lecturer__id">
+            <p class="lecturer__name">{% if cardLecturer.titlePrefix %}<span class="lecturer__title">{{ cardLecturer.titlePrefix }}</span> {% endif %}{{ cardLecturer.name }} {{ cardLecturer.surname }}</p>
+            {% if cardLecturer.faculty.title %}
+            <p class="lecturer__org"><span data-sl>{{ cardLecturer.faculty.title }}</span><span data-en>{{ cardLecturer.faculty.titleEn | default: cardLecturer.faculty.title }}</span></p>
+            {% endif %}
+        </div>
+    </div>
+    {% if lecturerDescription != "" %}
+    <div class="lecturer__bio">{% include expandable-text.html text=lecturerDescription %}</div>
+    {% endif %}
+</li>

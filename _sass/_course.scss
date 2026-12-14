@@ -494,6 +494,71 @@
       }
     }
 
+    .execution-lecturers {
+      margin-top: rem(10px);
+      padding-top: rem(10px);
+      border-top: rem(1px) solid rgba($lightGray, 0.9);
+
+      .lecturers {
+        gap: 0;
+        margin-top: rem(4px);
+      }
+
+      .lecturer {
+        padding: rem(10px) 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+
+        & + .lecturer {
+          border-top: rem(1px) dashed rgba($lightGray, 0.9);
+        }
+
+        &:last-child {
+          padding-bottom: 0;
+        }
+
+        .lecturer__head {
+          gap: rem(10px);
+        }
+
+        .lecturer__avatar {
+          width: rem(36px);
+          height: rem(36px);
+          font-size: rem(13px);
+        }
+
+        .lecturer__name {
+          font-size: rem(16px);
+        }
+
+        .lecturer__title,
+        .lecturer__org {
+          font-size: rem(14px);
+        }
+
+        .lecturer__bio {
+          margin-top: rem(6px);
+          margin-left: rem(46px);
+          padding-top: 0;
+          border-top: 0;
+        }
+
+        .expandable__content p {
+          font-size: rem(15px);
+        }
+
+        .expandable.is-collapsed .expandable__content::after {
+          background: linear-gradient(to bottom, rgba(mix($lightGray, #fff, 18%), 0), mix($lightGray, #fff, 18%));
+        }
+      }
+    }
+
+    .execution-lecturers-label {
+      margin: 0;
+      font-weight: bold;
+    }
+
     .execution-note {
       margin-top: rem(10px);
       font-size: 0.9em;

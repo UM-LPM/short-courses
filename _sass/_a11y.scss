@@ -311,6 +311,18 @@ html.theme-dark .course-content .description-data .lecturer {
   }
 }
 
+html.theme-dark .course-content .description-data .execution-lecturers .lecturer {
+  background: transparent;
+
+  & + .lecturer {
+    border-top-color: $dBorder;
+  }
+
+  .expandable.is-collapsed .expandable__content::after {
+    background: linear-gradient(to bottom, rgba(mix($lightGray, $dBg, 18%), 0), mix($lightGray, $dBg, 18%));
+  }
+}
+
 .expandable {
   .expandable__content {
     position: relative;
