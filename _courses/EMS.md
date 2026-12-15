@@ -24,7 +24,7 @@ intended:
   - "vsi"
 requisite: ""
 description: |
-  Prijazno vas vabimo na enodnevni masterclass o supraharmonikih, ki bo potekal v torek, 2. 2. 2026, od 8.00 do 15.00 na Fakulteti za elektrotehniko, računalništvo in informatiko Univerze v Mariboru (FERI).
+  Prijazno vas vabimo na enodnevni masterclass o supraharmonikih, ki bo potekal v torek, 2. 2. 2027, od 8.00 do 15.00 na Fakulteti za elektrotehniko, računalništvo in informatiko Univerze v Mariboru (FERI).
 
   Supraharmoniki (SH) predstavljajo vse pomembnejši izziv v sodobnih električnih omrežjih. Zaradi hitrega naraščanja števila naprav z močnostno elektroniko, kot so sončne elektrarne, baterijski hranilniki energije, polnilnice za električna vozila, frekvenčni pretvorniki in druga nelinearna bremena, postaja njihovo razumevanje, merjenje ter učinkovito obvladovanje ključnega pomena. Le z ustreznim poznavanjem teh pojavov lahko zagotovimo zanesljivo, varno in kakovostno delovanje električnega omrežja ter nemoteno obratovanje naprav v gospodinjstvih in industriji.
   Izobraževanje je namenjeno tako udeležencem, ki se s področjem supraharmonikov šele spoznavajo, kot tudi izkušenim inženirjem, ki želijo svoje znanje poglobiti z meritvami v praksi in konkretnimi primeri iz industrije. Program je zasnovan tako, da vas od temeljnih konceptov postopoma vodi do naprednejših vsebin, praktičnih meritev in inženirskega vrednotenja rezultatov.
